@@ -6,9 +6,9 @@ description: "Luồng chuẩn làm việc với dự án (từ Lên ý tưởng 
 # Project Coding & Ideation Workflow
 
 Quy trình chuẩn hóa toàn diện từ lúc **thai nghén ý tưởng** đến khi **viết code vào base code dự án**. Luồng này phối hợp chặt chẽ giữa:
-- **Tư duy kiến tạo & Thử thách ý tưởng:** [`grilling`](file:///C:/Users/anhnd/.gemini/config/skills/grilling/SKILL.md), [`domain-modeling`](file:///C:/Users/anhnd/.gemini/config/skills/domain-modeling/SKILL.md), [`prototype`](file:///C:/Users/anhnd/.gemini/config/skills/prototype/SKILL.md), [`to-spec`](file:///C:/Users/anhnd/.gemini/config/skills/to-spec/SKILL.md).
-- **Tính kỷ luật của ECC & Triết lý Ponytail:** [`ponytail`](file:///C:/Users/anhnd/.gemini/config/skills/ponytail/SKILL.md) (Lazy Senior Dev - The shortest working diff).
-- **Quy tắc làm việc cốt lõi:** [`ducanh-code-rule`](file:///C:/Users/anhnd/.gemini/config/skills/ducanh-code-rule/SKILL.md), [`verification-before-completion`](file:///C:/Users/anhnd/.gemini/config/skills/verification-before-completion/SKILL.md), [`memory-discipline`](file:///C:/Users/anhnd/.gemini/config/skills/memory-discipline/SKILL.md).
+- **Tư duy kiến tạo & Thử thách ý tưởng:** `grilling`, `domain-modeling`, `prototype`, `to-spec`.
+- **Tính kỷ luật của ECC & Triết lý Ponytail:** `ponytail` (Lazy Senior Dev - The shortest working diff).
+- **Quy tắc làm việc cốt lõi:** [`ducanh-code-rule`](../ducanh-code-rule/SKILL.md), `verification-before-completion`, `memory-discipline`.
 
 ---
 
@@ -67,42 +67,31 @@ flowchart TD
   * Đọc các callers liên quan để đánh giá phạm vi ảnh hưởng (impact analysis).
 
 ### Bước 2: Thiết kế giải pháp & Đề xuất phê duyệt (Design & Propose)
-* **Triết lý Ponytail & Tái sử dụng (`ponytail` + `ducanh-code-rule`):**
-  * Tư duy "Lazy Senior Dev": Dòng code tốt nhất là dòng code không cần viết.
-  * Kiểm tra xem repo đã có sẵn helper, service, component hay DTO tương đương chưa. Tuyệt đối không tạo class/hàm mới nếu code có sẵn tái sử dụng được.
-  * Loại bỏ mọi tính năng dự phòng, boilerplate, generic trừu tượng "để dành cho tương lai" mà không ai yêu cầu.
-* **Tối ưu hóa Database & Query từ sớm (`sql-query-tuning`):**
-  * Nếu tác vụ có truy vấn dữ liệu: Xác định trước các điểm có nguy cơ N+1 query để dùng `JOIN FETCH` / `IN (:ids)` / batching ngay từ thiết kế.
-  * Kiểm tra xem các trường filter/join đã có Index phù hợp chưa; ưu tiên Keyset Pagination nếu dữ liệu lớn.
+* Dùng `ponytail` để chọn thay đổi nhỏ nhất đáp ứng yêu cầu. Với Java, áp dụng [ducanh-code-rule](../ducanh-code-rule/SKILL.md) khi chọn code tái sử dụng và vị trí đặt code.
+* Khi thay đổi truy vấn, dùng [sql-query-tuning](../sql-query-tuning/SKILL.md) để kiểm tra cách lấy dữ liệu, index và phân trang.
 * **Nguyên tắc "Đề xuất trước khi đổi logic":**
   * Nếu giải pháp tác động tới nghiệp vụ, luồng async, transaction, locking, validation: **Phải trình bày vấn đề, phương án, phạm vi, ưu/nhược điểm và rủi ro cho người dùng phê duyệt** trước khi bắt tay viết code.
   * Chỉ sửa đúng phạm vi đã chốt, không tự ý mở rộng scope.
 
 ### Bước 3: Triển khai tinh gọn (The Smallest Complete Change)
-* **The Shortest Working Diff:**
-  * Chọn cách triển khai nhỏ nhất, ít bước, ít query trung gian nhất.
-  * Ưu tiên xử lý gọn tại SQL/Repository (`sql-query-tuning`); không kéo dữ liệu thô về rồi gom loop Java phức tạp.
-  * Giữ Transaction ngắn nhất có thể: không gọi HTTP/API hay gửi mail bên trong DB Transaction.
-  * Package đúng trách nhiệm (`domain.<feature>.controller`, `.service`, `.repository`,...).
-* **Chính sách về Kiểm thử (Test):**
-  * **Chỉ viết test khi người dùng yêu cầu rõ ràng** (theo tôn chỉ của `ducanh-code-rule`). Không tự tiện sinh test class hay sửa test cũ khi không được chỉ định.
+* Triển khai phương án đã chốt ở Bước 2 theo cấu trúc của dự án.
+* Với thay đổi code Java, áp dụng mục kiểm thử của [ducanh-code-rule](../ducanh-code-rule/SKILL.md). Chạy test case mới cùng các test liên quan ở Bước 4.
 
 ### Bước 4: Tự rà soát & Kiểm chứng bằng chứng (Review, Security & Verification)
 * **Rà soát chất lượng & Tinh gọn (`ponytail-review`):**
   * Đánh giá theo thứ tự: Đúng logic ➔ An toàn (transaction, deadlock) ➔ Chịu tải tốt ➔ Tinh gọn (Lean - xóa code thừa, không import bừa bãi).
-* **Quét lỗ hổng bảo mật (`security-audit`):**
-  * **SQL Injection:** 100% câu lệnh SQL phải dùng bind parameter, tuyệt đối cấm nối chuỗi.
-  * **BOLA / IDOR:** Kiểm tra quyền sở hữu đối tượng (`AND user_id = :currentUserId`), không cho phép xem/sửa trộm dữ liệu người khác.
-  * **Secrets & Logs:** Không hardcode API key, không ghi log mật khẩu/token/thẻ tín dụng thô.
+* Áp dụng [security-audit](../security-audit/SKILL.md) cho bề mặt vừa sửa, gồm truy vấn, phân quyền đối tượng, secret và log.
 * **Bằng chứng trước khi công bố (`verification-before-completion`):**
   * Chạy lệnh build / compile thực tế của dự án (`mvn test-compile`, `mvn compile`, `gradle build -x test`,...).
   * Khi thay đổi hành vi của UI hoặc API, chạy luồng bị ảnh hưởng và đính kèm bằng chứng trong báo cáo bàn giao hoặc PR. Ghi bước tái hiện, kết quả mong đợi và kết quả thực tế. Dùng ảnh hoặc clip cho UI khi cần thấy giao diện hay thao tác, và kết quả test tích hợp hoặc phản hồi API đã che dữ liệu nhạy cảm cho backend. Nếu không chạy được luồng, ghi rõ điều kiện còn thiếu.
+  * Với luồng web, ưu tiên Chrome DevTools (Chrome Debug) trên máy nếu kiểm chứng được hành vi cần xem.
   * Chỉ khi lệnh kiểm tra trả về thành công (exit code 0) mới kết luận đã hoàn thành tác vụ.
 
 ### Bước 5: Chuẩn hóa Commit & Lưu giữ tri thức (Commit & Housekeeping)
 * **Viết Commit chuẩn quốc tế (`conventional-commits`):**
   * Soạn Git Commit Message theo chuẩn Conventional Commits: `<type>(<scope>): <mô tả ngắn bằng thể mệnh lệnh>`. Ví dụ: `feat(order): add idempotency key for checkout`.
   * Tuân thủ tính nguyên tử: 1 commit cho 1 thay đổi logic trọn vẹn.
+* **Khi cùng một lỗi phải sửa lần thứ hai**, xác định nguyên nhân chung. Trong phạm vi thay đổi, ưu tiên sửa code hoặc API để ngăn lỗi tái diễn. Nếu cần phát hiện lỗi tự động, dùng lint, compiler hoặc test hồi quy theo chính sách kiểm thử ở Bước 3. Với quy ước cần người đánh giá, ghi một ví dụ đúng vào hướng dẫn của dự án.
 * **Lưu tri thức (`remember`):**
   * Nếu trong quá trình làm việc phát hiện ra một gotcha (bẫy kỹ thuật), quy ước ngầm của codebase hoặc quyết định được người dùng phê duyệt, lưu ngắn gọn vào Agent Memory để dùng chung cho các phiên làm việc sau.
 

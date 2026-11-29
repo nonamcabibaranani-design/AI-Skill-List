@@ -92,7 +92,7 @@ Trước khi giao worker sửa code, nếu phương án làm thay đổi một t
    - **Target:** đường dẫn worktree, nhánh/base và phạm vi thay đổi.
    - **Change:** mô tả cụ thể nghiệp vụ/luồng cần sửa và phần tái sử dụng.
    - **Constraints:** vùng cấm chạm (`.local-rules/`, module Core ngoài scope, file dirty sẵn có).
-   - **Test Policy:** cho phép hay cấm tạo/sửa test theo quy tắc repo và yêu cầu người dùng.
+   - **Test Policy:** ghi rõ quyền tạo/sửa test và các test hiện có cần chạy theo yêu cầu người dùng, quy tắc repo và skill áp dụng. Với Java, tra [ducanh-code-rule](../ducanh-code-rule/SKILL.md). Truyền cùng quyết định vào prompt worker và reviewer.
    - **Acceptance:** các lệnh build/test cụ thể và kết quả kỳ vọng (mã thoát `0`).
    Chạy tuần tự hai lệnh sau rồi chờ theo Mục 1 và gọi `finish --dispatch <id>` khi nhận `worker_done`:
    ```text
@@ -106,7 +106,7 @@ Trước khi giao worker sửa code, nếu phương án làm thay đổi một t
      - Nếu `--profile self`: trực tiếp chạy `ponytail-review` + `security-audit` trên code thật và callers.
      - Nếu mở worker reviewer mới: điền `<K>\reviewer-prompt.md` (tuyệt đối không kèm báo cáo hay lời giải thích của coder).
      - Chỉ giữ các finding đã xác minh trên code thật (`file:dòng` + kịch bản lỗi).
-   - **Chính sách Test:** nếu `.local-rules/` hoặc người dùng cấm tạo file test thì tuân thủ tuyệt đối; ngược lại, khi sửa business logic / fix bug / refactor có rủi ro hồi quy mà thiếu test che phủ thì chạy baseline test và bổ sung/cập nhật unit regression test gọn đúng chỗ (theo `.codex/AGENTS.md`).
+   - Đối chiếu diff và kết quả kiểm chứng với Test Policy đã giao cho worker.
 4. **Vòng sửa (tối đa 3 vòng):**
    - Ghi các finding `blocker`/`major` và lệnh đỏ vào `<S>\fix-<n>.md`, dựng `spec-<n>.md` bằng `spec --cwd "<wt>" --include "<S>\fix-<n>.md"`, giao worker coder mới (`minor` chỉ ghi vào báo cáo).
    - Quá 3 vòng vẫn còn lỗi, hoặc lặp đúng lỗi cũ mà không có hướng thử mới → chuyển **STOPPED**, giữ nguyên cây làm việc và báo cáo đầy đủ bằng chứng cho người dùng.

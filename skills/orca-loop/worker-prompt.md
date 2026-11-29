@@ -25,7 +25,7 @@ Bạn là worker triển khai code trong worktree hiện tại (nhánh `{{BRANCH
 - **Log External API:** Mọi lời gọi ra hệ thống/API bên ngoài trong vùng code sửa phải log payload request trước khi gửi và payload response sau khi nhận (hoặc lỗi/timeout), kèm endpoint, mã/trạng thái phản hồi và `requestId`/`correlationId`. Bắt buộc che mờ (mask) secret, token, mật khẩu, số thẻ, PII trước khi ghi log; tái sử dụng tiện ích masking của dự án và tránh log trùng nhiều tầng.
 
 ## 4. Kiểm thử, Kiểm chứng & Giao tiếp
-1. Tuân thủ chính xác `{{TEST_POLICY}}`: nếu quy tắc dự án hoặc người dùng cấm tạo file test thì **tuyệt đối không tạo hoặc sửa file test**; ngược lại, khi sửa business logic / fix bug / refactor có rủi ro hồi quy và được phép viết test, hãy chạy baseline test liên quan trước rồi bổ sung/cập nhật unit regression test gọn, kiểm chứng hành vi quan sát được theo framework sẵn có của repo.
+1. Áp dụng Test Policy ở mục 1. Khi được giao viết regression test, chạy baseline liên quan rồi kiểm tra hành vi qua API hoặc luồng thực của repo.
 2. Chạy toàn bộ lệnh trong `{{VERIFY_COMMANDS}}` và ghi nhận mã thoát (exit code) thật. Không tự xóa cache build. Nếu môi trường/sandbox chặn lệnh kiểm chứng, gửi `escalation` thay vì bỏ qua hoặc đoán kết quả.
 3. Gặp điểm mơ hồ về nghiệp vụ, contract API/DB hoặc mâu thuẫn giữa đặc tả và code hiện tại: gọi lệnh `ask` trong preamble rồi kết thúc lượt để chờ điều phối viên trả lời, không tự đoán.
 4. Để toàn bộ thay đổi **chưa commit** trên cây làm việc (không `git commit`, `checkout`, `stash`, `reset`, `push`, không tạo PR).

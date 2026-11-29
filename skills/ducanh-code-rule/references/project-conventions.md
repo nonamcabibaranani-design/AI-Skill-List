@@ -44,5 +44,5 @@
 
 - Đọc build file và dùng wrapper hoặc công cụ đã có để kiểm tra phần thay đổi. Chọn lệnh theo module, build system và môi trường thực tế.
 - Nếu thiếu JDK, dependency hoặc tài nguyên môi trường, báo rõ phần chưa kiểm chứng. Không thay thư viện hoặc nâng phiên bản chỉ để làm build thành công.
-- Chỉ thêm file test hoặc bổ sung test khi người dùng yêu cầu rõ ràng. Có thể chạy test hiện có để xác minh theo yêu cầu của project; xem đầy đủ quy tắc tại [SKILL.md](../SKILL.md).
+- Áp dụng chính sách tạo và chạy test case tại [SKILL.md](../SKILL.md).
 - Kiểm tra diff, caller và các hợp đồng bị ảnh hưởng; báo ngắn thay đổi, cách đã kiểm tra và giới hạn còn lại.

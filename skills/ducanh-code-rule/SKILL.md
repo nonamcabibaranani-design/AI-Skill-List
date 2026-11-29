@@ -1,6 +1,6 @@
 ---
 name: ducanh-code-rule
-description: "Viết, sửa và refactor code Java theo cấu trúc project đang mở; ưu tiên tái sử dụng code hiện có, code đơn giản, dễ mở rộng, package đúng trách nhiệm và design pattern phù hợp. Dùng cho yêu cầu triển khai Java, không cố định phiên bản Java hay framework. Chỉ thêm test khi người dùng yêu cầu rõ ràng."
+description: "Viết, sửa và refactor code Java theo cấu trúc project đang mở; ưu tiên tái sử dụng code hiện có, code đơn giản, dễ mở rộng, package đúng trách nhiệm và design pattern phù hợp. Dùng cho yêu cầu triển khai Java, không cố định phiên bản Java hay framework. Luôn thêm test case cho mỗi thay đổi code Java."
 ---
 
 # Ducanh Code Rule
@@ -17,7 +17,7 @@ Skill này thay thế `java-code`. Khi cập nhật cấu hình hoặc hướng 
 - **Sửa đúng chỗ và giữ Git diff sạch (Surgical Changes).** Tuyệt đối không "tiện tay" format lại, sửa comment hay đổi cách thụt lề ở các đoạn code lân cận ngoài phạm vi được yêu cầu. Mọi dòng code thay đổi trong diff đều phải truy vết trực tiếp về yêu cầu của người dùng. Chỉ dọn dẹp import, biến hoặc hàm thừa do chính thay đổi của mình tạo ra; không tự tiện xóa dead code cũ đã có từ trước (chỉ ghi chú nếu thấy cần thiết).
 - **Chủ động phản biện sự phức tạp (Push back when warranted).** Nếu có cách tiếp cận đơn giản hơn nhiều hoặc nhận thấy yêu cầu/hướng đi có dấu hiệu over-complicated (tạo quá nhiều lớp trung gian, pattern cồng kềnh cho logic đơn giản), phải thẳng thắn nêu phương án tối giản để người dùng cân nhắc trước khi triển khai; không âm thầm làm theo cách cồng kềnh.
 
-- **Chỉ tạo file test hoặc bổ sung test khi người dùng yêu cầu rõ ràng.** Yêu cầu code, sửa bug, refactor, kiểm tra hay build không tự động cho phép thêm test. Không tự sinh test class, test fixture hoặc thêm dependency phục vụ test. Giữ nguyên các test đang có, trừ khi người dùng yêu cầu chỉnh sửa chúng.
+- **Luôn thêm ít nhất một test case tự động cho mỗi thay đổi code Java.** Dùng framework và quy ước của dự án. Có thể thêm case vào lớp test hiện có. Với tính năng mới, kiểm tra kết quả mong đợi. Với sửa lỗi, tái hiện lỗi bằng test hồi quy. Với refactor, kiểm tra hành vi cần giữ nguyên.
 - **Không gắn skill với phiên bản cụ thể.** Xác định Java, framework, dependency, namespace và build tool từ project đang mở. Dùng cú pháp/API tương thích với cấu hình đó; chỉ nâng cấp khi nằm trong yêu cầu của người dùng.
 - **Ưu tiên code đơn giản, dễ đọc và đúng nghiệp vụ (Simplicity First).** Chọn cách triển khai nhỏ nhất đáp ứng đầy đủ yêu cầu. Không thêm lớp trung gian, interface, generic framework hoặc dependency để phục vụ nhu cầu giả định; không tạo interface/abstraction nếu chỉ có duy nhất một implementation và không có nhu cầu đa hình thực tế; không thêm try-catch, null-check bọc lót cho các trường hợp bất khả thi (impossible scenarios).
 - **Luôn code để dễ mở rộng về sau.** Trong phạm vi đã chốt, tổ chức code để có thể bổ sung nghiệp vụ, loại xử lý hoặc tích hợp mới bằng thay đổi cục bộ, hạn chế sửa luồng dùng chung. Đây là tiêu chí thiết kế cho phần đang làm, không phải cho phép triển khai trước tính năng tương lai hoặc tự thay đổi kiến trúc.
@@ -91,7 +91,7 @@ Với ít nhánh xử lý ổn định, một hàm rõ ràng hoặc điều ki�
 ## Kiểm tra và bàn giao
 
 - Xem diff và kiểm tra compile/build phù hợp với phần thay đổi bằng wrapper/công cụ đã có. Kiểm tra import, caller, mapping, branch nghiệp vụ và dependency injection liên quan.
-- Nếu project dùng Maven wrapper, có thể kiểm tra production code bằng `./mvnw -DskipTests compile` hoặc PowerShell `./mvnw.cmd -DskipTests compile`. Với build system khác, chọn lệnh tương ứng từ cấu hình và wrapper hiện có; không sửa build chỉ để áp dụng lệnh mẫu.
-- Có thể chạy test đã tồn tại nếu cần xác minh hoặc có yêu cầu của project; việc đó không cho phép tự tạo hoặc sửa test. Khi người dùng yêu cầu thêm test, chỉ thêm phạm vi test đã được yêu cầu.
+- Dùng wrapper và lệnh kiểm thử của dự án để chạy test case mới cùng các test liên quan, ví dụ `./mvnw test` hoặc `./gradlew test`.
+- Báo lệnh đã chạy và kết quả. Nếu môi trường chặn việc chạy test, ghi rõ lỗi và phần chưa kiểm chứng.
 - Nếu thiếu JDK, dependency nội bộ hoặc tài nguyên môi trường, nêu đúng nguyên nhân và phần chưa xác minh. Không tự nâng phiên bản hoặc thay thư viện nội bộ để làm build chạy qua.
 - Báo cáo ngắn gọn thay đổi chính, cách đã kiểm tra và giới hạn còn lại. Không khẳng định đã kiểm tra thành công nếu chưa chạy hoặc lệnh thất bại.
