@@ -120,6 +120,7 @@ Chọn nguồn và skill cần dùng rồi cài trực tiếp từ upstream. Cá
 | [agent-desktop (Vercel Labs)](https://github.com/vercel-labs/agent-desktop) | `agent-desktop`, `agent-desktop-windows` (Computer Use cho AI qua OS Accessibility Tree, điều khiển GUI Desktop) | [README](https://github.com/vercel-labs/agent-desktop#readme) | 2026-11-05 |
 | [Modern Web Guidance (Google Chrome)](https://github.com/GoogleChrome/modern-web-guidance) | `modern-web-guidance` (Tra cứu ~250 tính năng Web Platform hiện đại: CSS, HTML/DOM, Web API cho Frontend) | [README](https://github.com/GoogleChrome/modern-web-guidance#readme) | 2026-11-25 |
 | [Anthropic Skills — DOCX](https://github.com/anthropics/skills/tree/main/skills/docx) | `docx` (Tạo, đọc, sửa file Word `.docx` chuẩn OOXML kèm Tracked Changes, Comments, gộp runs và XSD Validator chống hỏng file) | [SKILL.md](https://github.com/anthropics/skills/blob/main/skills/docx/SKILL.md) · [AgenticSkills](https://agenticskills.io/skills/docx) | 2026-11-25 |
+| [Archify](https://github.com/tt-a1i/archify) | `archify` vẽ luồng nghiệp vụ từ codebase thành sơ đồ HTML tương tác, cho phép xem từng bước và các nhánh xử lý | [Cài cho Claude Code hoặc Codex](https://tt-a1i.github.io/archify/start.html) | 2026-11-29 |
 
 ---
 
