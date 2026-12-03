@@ -1,6 +1,6 @@
 ---
 name: project-coding-workflow
-description: "Luồng chuẩn làm việc với dự án (từ Lên ý tưởng đến Base Code). Phân 3 tuyến: Tuyến nhanh (Fast Path), Tuyến Lên ý tưởng & Mài sắc yêu cầu (Ideation/Grill/Spec), và Tuyến triển khai Base Code 5 bước (Khảo sát -> Thiết kế/Ponytail -> Triển khai -> Kiểm chứng -> Lưu nhớ)."
+description: "Luồng chuẩn làm việc với dự án, từ lên ý tưởng đến triển khai, gồm sửa giao diện. Phân 3 tuyến: Tuyến nhanh (Fast Path), Tuyến Lên ý tưởng & Mài sắc yêu cầu (Ideation/Grill/Spec), và Tuyến triển khai Base Code 5 bước (Khảo sát -> Thiết kế/Ponytail -> Triển khai -> Kiểm chứng -> Lưu nhớ)."
 ---
 
 # Project Coding & Ideation Workflow
@@ -11,6 +11,8 @@ Quy trình chuẩn hóa toàn diện từ lúc **thai nghén ý tưởng** đế
 - **Quy tắc làm việc cốt lõi:** [`ducanh-code-rule`](../ducanh-code-rule/SKILL.md), `verification-before-completion`, `memory-discipline`.
 
 ---
+
+**Sửa giao diện:** Ở mọi tuyến, dùng skill [`a2ui`](https://a2ui.org/) trước khi chỉnh sửa giao diện. Áp dụng hướng dẫn tích hợp A2UI khi yêu cầu liên quan đến UI do agent tạo lúc chạy. Với các chỉnh sửa UI thông thường, dùng các thành phần và kiến trúc hiện có của dự án.
 
 ## 1. Cơ chế phân tầng tác vụ (3-Lane Routing)
 

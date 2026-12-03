@@ -47,6 +47,8 @@ npx skills add . --skill project-coding-workflow -a codex -g
 
 Quy trình này giải quyết bài toán cốt lõi của lập trình AI: **Nhanh gọn khi cần nhưng cực kỳ kỷ luật khi đụng vào Base Code**, kết hợp tính chặt chẽ của ECC với triết lý tối giản của Ponytail.
 
+Khi sửa giao diện, xem [quy tắc dùng skill `a2ui` trong workflow](skills/project-coding-workflow/SKILL.md#project-coding--ideation-workflow).
+
 ```mermaid
 flowchart TD
     A["Nhận 1 yêu cầu bất kỳ"] --> B{"Phân loại mục tiêu"}
@@ -122,6 +124,7 @@ Chọn nguồn và skill cần dùng rồi cài trực tiếp từ upstream. Cá
 | [Anthropic Skills — DOCX](https://github.com/anthropics/skills/tree/main/skills/docx) | `docx` (Tạo, đọc, sửa file Word `.docx` chuẩn OOXML kèm Tracked Changes, Comments, gộp runs và XSD Validator chống hỏng file) | [SKILL.md](https://github.com/anthropics/skills/blob/main/skills/docx/SKILL.md) · [AgenticSkills](https://agenticskills.io/skills/docx) | 2026-11-25 |
 | [Archify](https://github.com/tt-a1i/archify) | `archify` vẽ luồng nghiệp vụ từ codebase thành sơ đồ HTML tương tác, cho phép xem từng bước và các nhánh xử lý | [Cài cho Claude Code hoặc Codex](https://tt-a1i.github.io/archify/start.html) | 2026-11-29 |
 | [Humanizer](https://github.com/blader/humanizer) | `humanizer` biên tập README, bài viết và thông báo phát hành cho tự nhiên hơn, giữ nguyên dữ kiện và có thể bám theo mẫu văn phong của người viết. | [Cài cho Codex hoặc Claude Code](https://github.com/blader/humanizer#installation) | 2026-12-03 |
+| [A2UI](https://a2ui.org/) | Dùng skill `a2ui` trước khi sửa giao diện. Áp dụng hướng dẫn tích hợp A2UI khi cần giao diện do agent tạo lúc chạy. [Quy tắc trong workflow](skills/project-coding-workflow/SKILL.md#project-coding--ideation-workflow) | [Hướng dẫn cài chính chủ](https://a2ui.org/get-help/) | 2026-12-03 |
 
 ---
 
@@ -143,6 +146,7 @@ npx skills add obra/superpowers --skill systematic-debugging -a codex -g
 npx skills add mattpocock/skills --skill domain-modeling --skill to-spec -a codex -g
 npx skills add rohitg00/agentmemory --skill memory-discipline --skill recall --skill remember -a codex -g
 npx skills add blader/humanizer --global --agent codex
+npx skills add a2ui-project/a2ui --skill a2ui --global --agent codex
 ```
 
 ---
