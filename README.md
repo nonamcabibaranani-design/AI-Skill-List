@@ -121,6 +121,7 @@ Chọn nguồn và skill cần dùng rồi cài trực tiếp từ upstream. Cá
 | [Modern Web Guidance (Google Chrome)](https://github.com/GoogleChrome/modern-web-guidance) | `modern-web-guidance` (Tra cứu ~250 tính năng Web Platform hiện đại: CSS, HTML/DOM, Web API cho Frontend) | [README](https://github.com/GoogleChrome/modern-web-guidance#readme) | 2026-11-25 |
 | [Anthropic Skills — DOCX](https://github.com/anthropics/skills/tree/main/skills/docx) | `docx` (Tạo, đọc, sửa file Word `.docx` chuẩn OOXML kèm Tracked Changes, Comments, gộp runs và XSD Validator chống hỏng file) | [SKILL.md](https://github.com/anthropics/skills/blob/main/skills/docx/SKILL.md) · [AgenticSkills](https://agenticskills.io/skills/docx) | 2026-11-25 |
 | [Archify](https://github.com/tt-a1i/archify) | `archify` vẽ luồng nghiệp vụ từ codebase thành sơ đồ HTML tương tác, cho phép xem từng bước và các nhánh xử lý | [Cài cho Claude Code hoặc Codex](https://tt-a1i.github.io/archify/start.html) | 2026-11-29 |
+| [Humanizer](https://github.com/blader/humanizer) | `humanizer` biên tập README, bài viết và thông báo phát hành cho tự nhiên hơn, giữ nguyên dữ kiện và có thể bám theo mẫu văn phong của người viết. | [Cài cho Codex hoặc Claude Code](https://github.com/blader/humanizer#installation) | 2026-12-03 |
 
 ---
 
@@ -141,6 +142,7 @@ npx skills add DietrichGebert/ponytail --skill ponytail -a codex -g
 npx skills add obra/superpowers --skill systematic-debugging -a codex -g
 npx skills add mattpocock/skills --skill domain-modeling --skill to-spec -a codex -g
 npx skills add rohitg00/agentmemory --skill memory-discipline --skill recall --skill remember -a codex -g
+npx skills add blader/humanizer --global --agent codex
 ```
 
 ---
