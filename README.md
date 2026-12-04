@@ -107,7 +107,6 @@ Chọn nguồn và skill cần dùng rồi cài trực tiếp từ upstream. Cá
 
 | Nguồn | Skill tiêu biểu | Hướng dẫn cài chính chủ | Ngày thêm |
 |---|---|---|:---:|
-| [The Replica](https://github.com/Jakeschincariol/replica-skill) | 11 skill cho quy trình khảo sát ứng dụng, thiết kế, xây dựng và kiểm thử, gồm `replica-recon`, `replica-build` và `replica-test` | [README upstream](https://github.com/Jakeschincariol/replica-skill#readme) | 2026-12-04 |
 | [ponytail](https://github.com/DietrichGebert/ponytail) | `ponytail`, `ponytail-audit`, `ponytail-debt`, `ponytail-review` (Triết lý Lazy Senior Dev) | [README](https://github.com/DietrichGebert/ponytail#readme) | 2026-09-16 |
 | [superpowers](https://github.com/obra/superpowers) | `brainstorming`, `systematic-debugging`, `test-driven-development` | [README](https://github.com/obra/superpowers#readme) · [Cài cho Codex](https://github.com/obra/superpowers/blob/main/.codex/INSTALL.md) | 2026-09-16 |
 | [impeccable](https://github.com/pbakaus/impeccable) | Thiết kế, review và cải thiện giao diện frontend | [README](https://github.com/pbakaus/impeccable#readme) | 2026-09-16 |
@@ -126,6 +125,7 @@ Chọn nguồn và skill cần dùng rồi cài trực tiếp từ upstream. Cá
 | [Archify](https://github.com/tt-a1i/archify) | `archify` vẽ luồng nghiệp vụ từ codebase thành sơ đồ HTML tương tác, cho phép xem từng bước và các nhánh xử lý | [Cài cho Claude Code hoặc Codex](https://tt-a1i.github.io/archify/start.html) | 2026-11-29 |
 | [Humanizer](https://github.com/blader/humanizer) | `humanizer` biên tập README, bài viết và thông báo phát hành cho tự nhiên hơn, giữ nguyên dữ kiện và có thể bám theo mẫu văn phong của người viết. | [Cài cho Codex hoặc Claude Code](https://github.com/blader/humanizer#installation) | 2026-12-03 |
 | [A2UI](https://a2ui.org/) | Dùng skill `a2ui` trước khi sửa giao diện. Áp dụng hướng dẫn tích hợp A2UI khi cần giao diện do agent tạo lúc chạy. [Quy tắc trong workflow](skills/project-coding-workflow/SKILL.md#project-coding--ideation-workflow) | [Hướng dẫn cài chính chủ](https://a2ui.org/get-help/) | 2026-12-03 |
+| [The Replica](https://github.com/Jakeschincariol/replica-skill) | 11 skill cho quy trình khảo sát ứng dụng, thiết kế, xây dựng và kiểm thử, gồm `replica-recon`, `replica-build` và `replica-test` | [README upstream](https://github.com/Jakeschincariol/replica-skill#readme) | 2026-12-04 |
 
 ---
 
