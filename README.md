@@ -107,6 +107,7 @@ Chọn nguồn và skill cần dùng rồi cài trực tiếp từ upstream. Cá
 
 | Nguồn | Skill tiêu biểu | Hướng dẫn cài chính chủ | Ngày thêm |
 |---|---|---|:---:|
+| [The Replica](https://github.com/Jakeschincariol/replica-skill) | 11 skill cho quy trình khảo sát ứng dụng, thiết kế, xây dựng và kiểm thử, gồm `replica-recon`, `replica-build` và `replica-test` | [README upstream](https://github.com/Jakeschincariol/replica-skill#readme) | 2026-12-04 |
 | [ponytail](https://github.com/DietrichGebert/ponytail) | `ponytail`, `ponytail-audit`, `ponytail-debt`, `ponytail-review` (Triết lý Lazy Senior Dev) | [README](https://github.com/DietrichGebert/ponytail#readme) | 2026-09-16 |
 | [superpowers](https://github.com/obra/superpowers) | `brainstorming`, `systematic-debugging`, `test-driven-development` | [README](https://github.com/obra/superpowers#readme) · [Cài cho Codex](https://github.com/obra/superpowers/blob/main/.codex/INSTALL.md) | 2026-09-16 |
 | [impeccable](https://github.com/pbakaus/impeccable) | Thiết kế, review và cải thiện giao diện frontend | [README](https://github.com/pbakaus/impeccable#readme) | 2026-09-16 |
@@ -144,6 +145,7 @@ Ví dụ cài cho Codex hoặc Antigravity:
 npx skills add DietrichGebert/ponytail --skill ponytail -a codex -g
 npx skills add obra/superpowers --skill systematic-debugging -a codex -g
 npx skills add mattpocock/skills --skill domain-modeling --skill to-spec -a codex -g
+npx skills add Jakeschincariol/replica-skill --skill "*" -a codex -g
 npx skills add rohitg00/agentmemory --skill memory-discipline --skill recall --skill remember -a codex -g
 npx skills add blader/humanizer --global --agent codex
 npx skills add a2ui-project/a2ui --skill a2ui --global --agent codex
