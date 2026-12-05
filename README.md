@@ -88,7 +88,7 @@ flowchart TD
     B -- "Đã có spec / Sửa trực tiếp Base Code" --> P3
     
     subgraph "5 Bước làm việc Base Code (Kỷ luật & Tinh gọn)"
-        P3 --> S1["Bước 1: Khảo sát & Tra cứu nhớ (Context & Recall)<br/>• Tra cứu Agent Memory (recall, memory-discipline)<br/>• Đọc callers và luồng thực tế trước khi sửa"]
+        P3 --> S1["Bước 1: Khảo sát & Tra cứu nhớ (Context & Recall)<br/>• Tra cứu Agent Memory (recall, memory-discipline)<br/>• Ưu tiên tra Graphify (graph.json) trước khi grep/đọc nhiều file<br/>• Đọc callers và luồng thực tế trước khi sửa"]
         
         S1 --> S2["Bước 2: Thiết kế & Đề xuất (Design & Propose)<br/>• Ponytail: The smallest complete change<br/>• sql-query-tuning: Chặn đứng N+1, tính toán Index<br/>• ducanh-code-rule: Đề xuất phương án & chờ duyệt nếu đổi logic"]
         
@@ -111,7 +111,7 @@ flowchart TD
    * Dùng [`grilling`](#skill-từ-nguồn-bên-ngoài) để bóc tách cây quyết định, [`domain-modeling`](#skill-từ-nguồn-bên-ngoài) thống nhất thực thể/thuật ngữ, [`prototype`](#skill-từ-nguồn-bên-ngoài) thử nghiệm cảm giác dùng, và [`to-spec`](#skill-từ-nguồn-bên-ngoài) chốt lại bài toán.
 
 3. **🏗️ Tuyến 3: Triển khai Base Code Dự án (5 Bước)**
-   * **Bước 1 (Recall):** Đọc Agent Memory và khảo sát luồng dữ liệu trước khi sửa.
+   * **Bước 1 (Recall & Graphify):** Đọc Agent Memory, ưu tiên tra `graphify-out/graph.json` (nếu có) để khoanh vùng code/callers ít tốn token trước khi đọc file thô.
    * **Bước 2 (Design & Propose):** Lùng sục code tái sử dụng (`ponytail`), tối ưu hóa query từ đầu (`sql-query-tuning`), đề xuất phương án và chờ phê duyệt nếu thay đổi logic (`ducanh-code-rule`).
    * **Bước 3 (Implementation):** Chọn phương án ngắn gọn nhất (`shortest working diff`), package đúng trách nhiệm, luôn thêm test case cho mỗi thay đổi code Java.
    * **Bước 4 (Review & Verification):** Rà soát an toàn (`security-audit`), kiểm tra tải và code thừa (`ponytail-review`), chạy lệnh build/compile thực tế (`verification-before-completion`).
@@ -132,7 +132,7 @@ Chọn nguồn và skill cần dùng rồi cài trực tiếp từ upstream. Cá
 | [vercel-skills](https://github.com/vercel-labs/skills) | `find-skills`; CLI khám phá và cài skill | [README](https://github.com/vercel-labs/skills#readme) | 2026-09-16 | **AI tự dùng** `find-skills` khi cần tìm skill. **Công cụ** Skills CLI để cài skill đã chọn. | Tìm giúp anh một skill để review accessibility. |
 | [Agent Memory](https://github.com/rohitg00/agentmemory) | Bộ nhớ lâu dài qua MCP: `memory-discipline`, `recall`, `remember`, `forget` | [Cài dịch vụ](https://github.com/rohitg00/agentmemory#install) · [Kết nối agent](https://github.com/rohitg00/agentmemory#other-agents) | 2026-10-14 | **AI tự dùng** khi workflow cần đọc hoặc lưu quyết định, nếu đã kết nối MCP. Chỉ định rõ mục cần quên khi muốn xóa. | Tìm lại quyết định về phân trang rồi lưu phương án team vừa chốt. |
 | [Matt Pocock Skills](https://github.com/mattpocock/skills) | `domain-modeling`, `to-spec`, `grilling`, `code-review`, `retro` | [Hướng dẫn chính chủ](https://github.com/mattpocock/skills#readme) | 2026-10-26 | **AI tự dùng** khi cần làm rõ yêu cầu, mô hình miền hoặc viết spec. **Gọi tay** `$retro` khi muốn nhìn lại một phiên làm việc. | Chuyển trao đổi này thành spec. / `$retro` Nhìn lại phiên làm việc này. |
-| [graphify](https://github.com/Graphify-Labs/graphify) | Biến codebase, docs, schema thành knowledge graph (`/graphify`) | [README](https://github.com/Graphify-Labs/graphify#readme) | 2026-10-28 | **AI tự dùng** khi cần hiểu codebase hoặc truy vấn graph sẵn có. Gọi `$graphify` khi muốn tạo graph cho một thư mục cụ thể. | Giải thích module thanh toán phụ thuộc module nào. / `$graphify` Tạo graph cho `src/`. |
+| [graphify](https://github.com/Graphify-Labs/graphify) | Biến codebase, docs, schema thành knowledge graph (`/graphify`); ưu tiên tra đồ thị cục bộ trước khi đọc code để tiết kiệm token | [README](https://github.com/Graphify-Labs/graphify#readme) | 2026-10-28 | **AI tự dùng** (ưu tiên tra `graph.json` trước khi `grep`/đọc nhiều file khi repo có đồ thị). Gọi `$graphify` khi muốn tạo/cập nhật graph cho một thư mục cụ thể. | Giải thích module thanh toán phụ thuộc module nào. / `$graphify` Tạo graph cho `src/`. |
 | [Context7](https://context7.com) | Tra cứu tài liệu và code example mới nhất theo phiên bản qua MCP (giảm hallucination) | [Tài liệu chính chủ](https://context7.com) | 2026-10-29 | **Công cụ** dùng khi cần tra API, ví dụ hoặc tài liệu theo phiên bản thư viện. | Dùng Context7 tra cách cấu hình CORS theo bản Spring Boot trong repo. |
 | [Chrome DevTools MCP](https://github.com/ChromeDevTools/devtools-mcp) | MCP Server kết nối Chrome DevTools: inspect DOM, console logs, network cho Web/Frontend | [README](https://github.com/ChromeDevTools/devtools-mcp#readme) | 2026-10-29 | **Công cụ** dùng khi cần xem DOM, console, network hoặc kiểm chứng hành vi trong Chrome. | Mở trang checkout bằng Chrome DevTools và kiểm tra request lỗi. |
 | [Playwright MCP](https://github.com/microsoft/playwright) | MCP Server tự động hóa browser: test E2E user flows, tương tác UI tự động | [Tài liệu npm](https://www.npmjs.com/package/@playwright/mcp) | 2026-10-29 | **Công cụ** dùng khi cần chạy luồng E2E hoặc tương tác với web để kiểm tra. | Dùng Playwright kiểm tra luồng đăng nhập trên màn hình điện thoại. |
@@ -217,28 +217,70 @@ npx skills add rohitg00/agentmemory --skill memory-discipline --skill recall --s
 
 ### Graphify: knowledge graph cho codebase
 
-Graphify phân tích mã nguồn, tài liệu, schema thành đồ thị tri thức (knowledge graph) chạy local hoàn toàn (AST parsing, không dùng vector store). Hỗ trợ Claude Code, Cursor, Codex, Gemini CLI và GitHub Copilot.
+Graphify phân tích mã nguồn, tài liệu, schema thành đồ thị tri thức (knowledge graph) chạy local hoàn toàn (AST parsing, không dùng vector store). Hỗ trợ Claude Code, Cursor, Codex, Antigravity/Gemini CLI, OpenCode và GitHub Copilot.
 
-Cài đặt CLI bằng `uv` hoặc `pipx` (gói tên `graphifyy`):
+#### 1. Khuyến nghị tiết kiệm token cho các agent
+
+Khi repo (hoặc thư mục app con trong monorepo) đã có `graphify-out/graph.json`, các agent nên **tra cứu đồ thị trước khi `grep` diện rộng hoặc đọc hàng loạt file thô**:
 
 ```bash
-uv tool install graphifyy
-# hoặc: pipx install graphifyy
+graphify query "<câu hỏi>"                    # BFS/DFS lấy subgraph liên quan nhất
+graphify path "<KháiNiệmA>" "<KháiNiệmB>"     # Tìm đường liên kết ngắn nhất giữa 2 thành phần
+graphify explain "<KháiNiệm>"                 # Giải thích node và các kết nối lân cận
+graphify section "<Tiêu đề>"                  # Trích đúng mục Markdown cần xem
 ```
 
-Tự động nhận diện trợ lý và đăng ký skill:
+* Với monorepo, truyền thêm `--graph "<thư mục app>/graphify-out/graph.json"` (ví dụ `--graph "nplayer app/graphify-out/graph.json"`).
+* Chỉ mở `GRAPH_REPORT.md` khi cần nhìn tổng quan kiến trúc hoặc khi các lệnh trên chưa đủ ngữ cảnh; chỉ đọc file mã nguồn ở đúng dòng/file mà đồ thị chỉ ra. Xem thêm quy tắc tích hợp trong [workflow chuẩn](skills/project-coding-workflow/SKILL.md).
+
+#### 2. Cài đặt & nâng cấp mới nhất
+
+Cài đặt CLI bằng `uv`, `pipx` hoặc `pip` (tên gói `graphifyy`):
+
+```bash
+uv tool install --upgrade graphifyy
+# hoặc: pipx upgrade graphifyy
+# hoặc: python -m pip install -U graphifyy
+```
+
+* **Lưu ý Windows:** Đảm bảo thư mục `Scripts` của Python (nơi chứa `graphify.exe`) đã nằm trong `PATH`, hoặc gọi trực tiếp qua `python -m graphify ...`.
+* Sau khi nâng cấp gói Python, chạy lại lệnh `install` tương ứng để đồng bộ `SKILL.md` và toàn bộ thư mục `references/` mới nhất:
 
 ```bash
 graphify install
+# Hoặc chỉ định rõ nền tảng, ví dụ trên Windows cho Antigravity / Agents / Codex:
+graphify install --platform antigravity-windows
+graphify install --platform agents
+graphify install --platform codex
 ```
 
-Sử dụng trực tiếp trong AI coding tool:
+#### 3. Kích hoạt tự dùng (always-on) cho agent
 
-```text
-/graphify .
+Để agent tự nhớ tra `graphify` mà không cần gõ `/graphify` thủ công mỗi phiên:
+
+```bash
+graphify agents install        # Ghi mục ## graphify vào AGENTS.md + cài skill ~/.agents/skills/graphify
+graphify codex install         # Ghi mục ## graphify vào AGENTS.md (Codex)
+graphify antigravity install   # Ghi .agents/rules + .agents/workflows + skill (repo đơn)
+# Tương tự cho Claude Code / Gemini CLI:
+graphify claude install
+graphify gemini install
 ```
 
-Kết quả sinh ra thư mục `graphify-out/` gồm `graph.html` (trực quan hóa tương tác), `GRAPH_REPORT.md` (tóm tắt liên kết và khái niệm chính) và `graph.json` (đồ thị cấu trúc).
+* **Lưu ý cho monorepo:** Nếu repo chứa nhiều app và mỗi app lưu đồ thị riêng ở `<app>/graphify-out/`, **không** dùng `graphify antigravity install` hay rule mặc định trỏ vào `graphify-out/` ở thư mục gốc. Thay vào đó, chỉ cài skill (`graphify install --platform ...`) và ghi quy ước rõ trong `AGENTS.md` để agent truyền `--graph "<app>/graphify-out/graph.json"` và không chạy `graphify update .` ở root.
+
+#### 4. Tự động cập nhật đồ thị theo Git
+
+* **Repo đơn:** Chạy một lần trong repo để cài đủ 4 git hook (`post-commit`, `post-checkout`, `post-merge`, `post-rewrite`) kèm merge driver:
+
+  ```bash
+  graphify hook install
+  graphify hook status
+  ```
+
+* **Monorepo nhiều app:** Dùng custom git hook (`post-commit`, `post-merge`, `post-checkout` gọi chung một script sync) để kiểm tra `git diff` theo từng app con và chỉ rebuild `<app>/graphify-out/` của app nào thực sự có thay đổi (nhớ lưu file shell hook bằng line ending `LF` trên Windows).
+
+Khởi tạo thủ công lần đầu trong AI coding tool bằng `/graphify .` để sinh thư mục `graphify-out/` gồm `graph.html` (trực quan hóa tương tác), `GRAPH_REPORT.md` (tóm tắt liên kết và khái niệm chính) và `graph.json` (đồ thị cấu trúc).
 
 ---
 

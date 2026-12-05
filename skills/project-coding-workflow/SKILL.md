@@ -14,6 +14,8 @@ Quy trình chuẩn hóa toàn diện từ lúc **thai nghén ý tưởng** đế
 
 **Sửa giao diện:** Ở mọi tuyến, dùng skill [`a2ui`](https://a2ui.org/) trước khi chỉnh sửa giao diện. Áp dụng hướng dẫn tích hợp A2UI khi yêu cầu liên quan đến UI do agent tạo lúc chạy. Với các chỉnh sửa UI thông thường, dùng các thành phần và kiến trúc hiện có của dự án.
 
+**Tra cứu codebase bằng Graphify (tiết kiệm token):** Ở mọi tuyến (kể cả Fast Path khi cần giải thích luồng code hoặc Bước 1 trước khi sửa base code), nếu dự án (hoặc thư mục app con trong monorepo) đã có `graphify-out/graph.json`, ưu tiên chạy `graphify query "<câu hỏi>"` (cùng `path`, `explain`, `section`; thêm `--graph <đường dẫn>` với monorepo) trước khi `grep` rộng hoặc đọc nhiều file mã nguồn. Chỉ đọc `GRAPH_REPORT.md` khi cần nhìn tổng quan kiến trúc, và chỉ mở file mã nguồn ở đúng vị trí graph chỉ ra hoặc khi cần sửa/debug chi tiết.
+
 ## 1. Cơ chế phân tầng tác vụ (3-Lane Routing)
 
 ```mermaid
@@ -64,6 +66,7 @@ flowchart TD
 
 ### Bước 1: Khảo sát & Tra cứu bộ nhớ (Context & Recall)
 * **Tra cứu trí nhớ chia sẻ (`recall`):** Kiểm tra Agent Memory xem dự án đã có quyết định kiến trúc, quy ước đặt tên hay lưu ý đặc biệt nào chưa.
+* **Tra cứu đồ thị Graphify trước khi quét file (`graphify`):** Nếu dự án (hoặc `<app>/graphify-out/graph.json` trong monorepo) đã có `graph.json`, chạy `graphify query` / `path` / `explain` / `section` trước để khoanh vùng module và callers với ít token nhất, tránh đọc tràn lan toàn bộ codebase.
 * **Đọc codebase trước khi sửa:**
   * Lần theo luồng thực tế từ Controller/Entrypoint ➔ Service ➔ Repository ➔ Database/Client.
   * Đọc các callers liên quan để đánh giá phạm vi ảnh hưởng (impact analysis).
